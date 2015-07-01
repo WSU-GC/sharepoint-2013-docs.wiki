@@ -1,4 +1,3 @@
-- Dependencies
-- Configuration
-- Publishing an app
-
+- [dependencies.md](Dependencies)
+- Server Configuration
+- Publishing a high trust app
