@@ -1,4 +1,4 @@
-- [dependencies](dependencies.md)
+- [Dependencies](dependencies)
 - Server Configuration
 - Publishing a high trust app
-- [References](references.md)
+- [References](references)
