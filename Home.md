@@ -1,4 +1,4 @@
 - [Dependencies](dependencies)
-- Server Configuration
+- [Server Configuration](server-config)
 - Publishing a high trust app
 - [References](references)
