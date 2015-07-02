@@ -137,42 +137,11 @@ Needed to start state service, start BCS service, start and configure secure sto
 
 **need to add powershell commands for each**
 
-Use the [New-StateService](../blob/master/powershell-scripts/New-StateService.ps1) powershell script.
+Use the [ConfigureBusinessConnectivityService](../blob/master/powershell-scripts/ConfigureBusinessConnectivityService.ps1) powershell script.
 ```powershell
-> .\New-StateService.ps1
+> .\ConfigureBusinessConnectivityService.ps1
 ```
 
-Start the state service
-```powershell
-New-SPStateServiceApplication -Name "State Service Application 1"
-```
-or (more config options)
-```powershell
-New-SPStateServiceDatabase -Name "State Service Database" | New-SPStateServiceApplication -Name "StateServiceApp1" | New-SPStateServiceApplicationProxy -DefaultProxyGroup
-```
-
-
-configure secure store through powershell
-
-```powershell
-$usernameField = New-SPSecureStoreApplicationField -Name "UserName" -Type WindowsUserName -Masked:$false
-
-$passwordField = New-SPSecureStoreApplicationField -Name "Password" -Type WindowsPassword -Masked:$true
-
-$fields = $usernameField,$passwordField
-
-
-$userClaim = New-SPClaimsPrincipal -Identity "CONTOSO\janedoe" -IdentityType WindowsSamAccountName
-
-$contosoTargetApp = New-SPSecureStoreTargetApplication -Name "ContosoTargetApplication" -FriendlyName "Contoso Target Application" -ApplicationType Group
-
-New-SPSecureStoreApplication -ServiceContext http://contoso -TargetApplication $contosoTargetApp -Fields $fields -Administrator $claimUser
-```
-
-create business connectivity services through powershell
-```powershell
-New-SPBusinessDataCatalogServiceApplication -ApplicationPool "SharePoint Web Services Default" -DatabaseName "ContosoBdcDB" -DatabaseServer "CONTOSO\SharePoint" -Name "ContosoServiceApp"
-```
 
 
 
