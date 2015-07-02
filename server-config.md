@@ -137,6 +137,11 @@ Needed to start state service, start BCS service, start and configure secure sto
 
 **need to add powershell commands for each**
 
+```powershell
+New-SPStateServiceApplication -Name "State Service Application 1"
+```
+
+
 #### References
 - [Overview of BCS](https://msdn.microsoft.com/en-us/library/office/jj163975.aspx)
 - [Start BCS Service](https://technet.microsoft.com/en-us/library/jj683107.aspx)
