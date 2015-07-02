@@ -164,6 +164,12 @@ $contosoTargetApp = New-SPSecureStoreTargetApplication -Name "ContosoTargetAppli
 New-SPSecureStoreApplication -ServiceContext http://contoso -TargetApplication $contosoTargetApp -Fields $fields -Administrator $claimUser
 ```
 
+create business connectivity services through powershell
+```powershell
+New-SPBusinessDataCatalogServiceApplication -ApplicationPool "SharePoint Web Services Default" -DatabaseName "ContosoBdcDB" -DatabaseServer "CONTOSO\SharePoint" -Name "ContosoServiceApp"
+```
+
+
 
 
 
