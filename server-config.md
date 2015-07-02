@@ -29,9 +29,9 @@ Which will prompt you for the following arguments:
 - `$Name`: The friendly name of the WebApp. Will appear in Central Admin > Web Applications and in IIS.
 - `$Url`: This cmdlet is for https WebApps so supply an https url.
 - `$account`: provide "domain\account". used to run commands and provision DBs. See note from top of the page about necessary account permissions.
-- `$HostHeader`[Optional]: This value will be used as the Server Name Indication in IIS.
+- `$HostHeader`[Optional]: This value will be used as the Server Name Indication in IIS. Leave this blank for the app domain WebApp.
 
-Should see new WepApplication in Central Admin > Application Management > Manage Web Applications. After creating the WepApp space you should see a new IIS site. Bind the wildcard certificate to this site through IIS. If using a self singed cert during development then install the cert on local development machine too.
+Should see new WepApplication in Central Admin > Application Management > Manage Web Applications. After creating the WepApp space you should see a new IIS site. Bind the wildcard certificate to this site through IIS. If using a self singed cert during development then install the cert on local development machine as a trusted root authority. If this is for the App Domain, ensure that the server name indication is blank in IIS.
 
 ##### References
 
@@ -136,3 +136,4 @@ Run the [New-Site](../blob/master/powershell-scripts/New-Site.ps1) powershell sc
 
 - [mdsn on premise sharepoint configuration](http://tinyurl.com/o5tru2c)
 - [Configuring app environment](http://tinyurl.com/q93frkt)
+-
