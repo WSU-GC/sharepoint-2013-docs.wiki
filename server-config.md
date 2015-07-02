@@ -36,3 +36,8 @@ After creating the WepApp space you should see a new IIS site. Bind the wildcard
 #### Reference
 
 - [New-SPWebApplication](http://tinyurl.com/n9lpvnt)
+- [Get-SPWebApplication](http://tinyurl.com/p6wxb3k)
+- [Set-SPWebApplication](http://tinyurl.com/p44254l)
+- [Remove-SPWebApplication](http://tinyurl.com/pkukb8f)
+
+SPWebApplications are IIS websites, SPSites are site collections and SPWeb are websites. Visit [SPWebApplication vs SPSite vs SPWeb](http://tinyurl.com/nsuztdk) for more information.
