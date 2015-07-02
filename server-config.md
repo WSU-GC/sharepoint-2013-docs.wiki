@@ -132,7 +132,13 @@ Run the [New-Site](../blob/master/powershell-scripts/New-Site.ps1) powershell sc
 
 **COMPLETE!!** Should be ready to [publish apps](publishing-high-trust-apps)
 
-updated
+## Business Connectivity Services
+
+#### References
+[Overview of BCS](https://msdn.microsoft.com/en-us/library/office/jj163975.aspx)
+[Start BCS Service](https://technet.microsoft.com/en-us/library/jj683107.aspx)
+[Configure Secure Store Service](https://technet.microsoft.com/en-us/library/ee806866.aspx)
+[Configure State Service](https://technet.microsoft.com/en-us/library/ee704548.aspx)
 
 ## References
 
