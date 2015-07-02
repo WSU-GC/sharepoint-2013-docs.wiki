@@ -24,8 +24,6 @@ Use the [New-WebApplication](../blob/master/powershell-scripts/New-WebApplicatio
 > .\NewWebApplication.ps1
 ```
 
-test
-
 Which will prompt you for the following arguments:
 
 - `$Name`: The friendly name of the WebApp. Will appear in Central Admin > Web Applications and in IIS.
