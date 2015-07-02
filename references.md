@@ -39,4 +39,4 @@ net start "OSearch14"
 PAUSE
 ```
 
-Code is also contained in [powershell script](../powershell-scripts/restart-services.ps1).
+Code is also contained in [powershell script](../blob/master/powershell-scripts/restart-services.ps1).

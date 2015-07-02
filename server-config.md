@@ -10,3 +10,5 @@
   - ex: gc-sp-apps.com -> gc-sp.wsu.edu
 - Create wildcard CNAME DNS record for app domain to also point at sharepoint web server.
   - ex: \*.gc-sp-apps.com -> gc-sp.wsu.edu
+
+## Creating a Web App for the App Domain using SSL
