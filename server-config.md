@@ -64,3 +64,60 @@ Should see new site collection in Central Admin > Application Management > View 
 - [Get-SPSite](http://tinyurl.com/pvpm4d9)
 - [Move-SPSite](http://tinyurl.com/p6fzbh5)
 - [Set-SPSite](http://tinyurl.com/pwsfsyx)
+
+## Configure Subscription Settings Service
+
+Run [Configure-SubscriptionSettingsService](../blob/master/powershell-scripts/Configure-SubscriptionSettingsService.ps1)
+
+```powershell
+> .\Configure-SubscriptionSettingsService.ps1
+```
+
+Which will prompt you for
+
+- `$account`: "domain\account" to run the commands and configure the DBs behind the scenes.
+
+##### References
+
+- [Get-SPServiceInstance](http://tinyurl.com/oacohgq)
+- [Set-SPServiceInstance](http://tinyurl.com/oo7swjr)
+- [New-SPServiceApplicationPool](http://tinyurl.com/pq69u5s)
+- [New-SPSubscriptionSettingsServiceApplication](http://tinyurl.com/p8omug4)
+- [New-SPSubscriptionSettingsServiceApplicationProxy](http://tinyurl.com/nzwfs3a)
+
+## Configure App Manager Service
+
+Run [Configure-AppManagerService](../blob/master/powershell-scripts/Configure-AppManagerService.ps1)
+
+```powershell
+> .\Configure-AppManagerService.ps1
+```
+
+Which will prompt you for
+
+- `$account`: "domain\account" to run the commands and configure the DBs behind the scenes.
+
+##### References
+
+- [Get-SPServiceInstance](http://tinyurl.com/oacohgq)
+- [Set-SPServiceInstance](http://tinyurl.com/oo7swjr)
+- [New-SPServiceApplicationPool](http://tinyurl.com/pq69u5s)
+- [New-SPAppManagementServiceApplication](http://tinyurl.com/o9oa9vm)
+- [New-SPAppManagementServiceApplicationProxy](http://tinyurl.com/our5h9h)
+
+## Set App Domain and Prefix
+
+Run [Set-AppDomain](../blob/master/powershell-scripts/Set-AppDomain.ps1)
+
+```powershell
+> .\Set-AppDomain.ps1
+```
+
+Which will prompt you for
+- `$Domain`: the app domain. Do not include the protocol. ex: gc-sp-apps.com
+- `$prefix`: the prefix to append to the random app ids. ex: app.
+
+##### References
+
+- [Set-SPAppDomain](http://tinyurl.com/oxok6l2)
+- [Set-SPAppSiteSubscriptionName](http://tinyurl.com/p9ly9yv)
