@@ -132,6 +132,8 @@ Run the [New-Site](../blob/master/powershell-scripts/New-Site.ps1) powershell sc
 
 **COMPLETE!!** Should be ready to [publish apps](publishing-high-trust-apps)
 
+updated
+
 ## References
 
 - [mdsn on premise sharepoint configuration](http://tinyurl.com/o5tru2c)
