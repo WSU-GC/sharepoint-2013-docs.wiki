@@ -64,6 +64,7 @@ Should see new site collection in Central Admin > Application Management > View 
 - [Get-SPSite](http://tinyurl.com/pvpm4d9)
 - [Move-SPSite](http://tinyurl.com/p6fzbh5)
 - [Set-SPSite](http://tinyurl.com/pwsfsyx)
+- [Get-SPWebTemplate](http://tinyurl.com/p253bqp)
 
 ## Configure Subscription Settings Service
 
@@ -115,9 +116,23 @@ Run [Set-AppDomain](../blob/master/powershell-scripts/Set-AppDomain.ps1)
 
 Which will prompt you for
 - `$Domain`: the app domain. Do not include the protocol. ex: gc-sp-apps.com
-- `$prefix`: the prefix to append to the random app ids. ex: app.
+- `$Prefix`: the prefix to append to the random app ids. ex: app.
 
 ##### References
 
 - [Set-SPAppDomain](http://tinyurl.com/oxok6l2)
 - [Set-SPAppSiteSubscriptionName](http://tinyurl.com/p9ly9yv)
+
+## Create App Catalog
+
+Run the [New-Site](../blob/master/powershell-scripts/New-Site.ps1) powershell script. View Create an empty root site collection on the App Domain WebApplication section from above for more information.
+
+-`$Url` should be of the sharepoint domain. ex: https://gc-sp.wsu.edu/sites/app-catalog
+- `$Template` should be "APPCATALOG#0". To confirm this run `Get-SPWebTemplate | where{$_.Title -like "*catalog*"}`.
+
+**COMPLETE!!** Should be ready to [publish apps](publishing-high-trust-apps)
+
+## References
+
+- [mdsn on premise sharepoint configuration](http://tinyurl.com/o5tru2c)
+- [Configuring app environment](http://tinyurl.com/q93frkt)

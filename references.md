@@ -1,3 +1,32 @@
+# References
+
+### Loading Sharepoint cmdlets
+
+In PowerShell run
+
+```powershell
+Add-SPShellAdmin
+```
+
+Or launch the Sharepoint management shell.
+
+### To load sharepoint cmdlets in powershell ise
+
+Run the following commands in ise and then restart ise.
+
+```powershell
+if (!(test-path $profile ))
+{
+  new-item -type file -path $profile -force
+}
+
+$cmd = 'if((Get-PSSnapin | Where-Object {$_.Name -eq "Microsoft.SharePoint.PowerShell"}) -eq $null)
+{
+  Add-PSSnapIn "Microsoft.SharePoint.Powershell"
+}'
+
+out-file -FilePath $profile -InputObject $cmd -Append
+```
 
 ### Restarting Services
 
