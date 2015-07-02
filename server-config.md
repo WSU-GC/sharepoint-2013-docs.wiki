@@ -132,6 +132,58 @@ Run the [New-Site](../blob/master/powershell-scripts/New-Site.ps1) powershell sc
 
 **COMPLETE!!** Should be ready to [publish apps](publishing-high-trust-apps)
 
+## Business Connectivity Services
+Needed to start state service, start BCS service, start and configure secure store.
+
+**need to add powershell commands for each**
+
+Use the [New-StateService](../blob/master/powershell-scripts/New-StateService.ps1) powershell script.
+```powershell
+> .\New-StateService.ps1
+```
+
+Start the state service
+```powershell
+New-SPStateServiceApplication -Name "State Service Application 1"
+```
+or (more config options)
+```powershell
+New-SPStateServiceDatabase -Name "State Service Database" | New-SPStateServiceApplication -Name "StateServiceApp1" | New-SPStateServiceApplicationProxy -DefaultProxyGroup
+```
+
+
+configure secure store through powershell
+
+```powershell
+$usernameField = New-SPSecureStoreApplicationField -Name "UserName" -Type WindowsUserName -Masked:$false
+
+$passwordField = New-SPSecureStoreApplicationField -Name "Password" -Type WindowsPassword -Masked:$true
+
+$fields = $usernameField,$passwordField
+
+
+$userClaim = New-SPClaimsPrincipal -Identity "CONTOSO\janedoe" -IdentityType WindowsSamAccountName
+
+$contosoTargetApp = New-SPSecureStoreTargetApplication -Name "ContosoTargetApplication" -FriendlyName "Contoso Target Application" -ApplicationType Group
+
+New-SPSecureStoreApplication -ServiceContext http://contoso -TargetApplication $contosoTargetApp -Fields $fields -Administrator $claimUser
+```
+
+create business connectivity services through powershell
+```powershell
+New-SPBusinessDataCatalogServiceApplication -ApplicationPool "SharePoint Web Services Default" -DatabaseName "ContosoBdcDB" -DatabaseServer "CONTOSO\SharePoint" -Name "ContosoServiceApp"
+```
+
+
+
+
+
+#### References
+- [Overview of BCS](https://msdn.microsoft.com/en-us/library/office/jj163975.aspx)
+- [Start BCS Service](https://technet.microsoft.com/en-us/library/jj683107.aspx)
+- [Configure Secure Store Service](https://technet.microsoft.com/en-us/library/ee806866.aspx)
+- [Configure State Service](https://technet.microsoft.com/en-us/library/ee704548.aspx)
+
 ## References
 
 - [mdsn on premise sharepoint configuration](http://tinyurl.com/o5tru2c)
