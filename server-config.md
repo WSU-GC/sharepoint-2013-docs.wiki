@@ -142,6 +142,12 @@ Use the [ConfigureBusinessConnectivityService](../blob/master/powershell-scripts
 > .\ConfigureBusinessConnectivityService.ps1
 ```
 
+This script will set up the state service, the secure store and then the business connectivity service.
+
+**note that a target app needs to be manually created within secure store after running this**
+
+**this script was tested in pieces, not yet as an entire process**
+
 
 
 
