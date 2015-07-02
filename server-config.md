@@ -33,7 +33,7 @@ Which will prompt you for the following arguments:
 
 After creating the WepApp space you should see a new IIS site. Bind the wildcard certificate to this site.
 
-#### Reference
+##### Reference
 
 - [New-SPWebApplication](http://tinyurl.com/n9lpvnt)
 - [Get-SPWebApplication](http://tinyurl.com/p6wxb3k)
