@@ -135,8 +135,6 @@ Run the [New-Site](../blob/master/powershell-scripts/New-Site.ps1) powershell sc
 ## Business Connectivity Services
 Needed to start state service, start BCS service, start and configure secure store.
 
-**need to add powershell commands for each**
-
 Use the [ConfigureBusinessConnectivityService](../blob/master/powershell-scripts/ConfigureBusinessConnectivityService.ps1) powershell script.
 ```powershell
 > .\ConfigureBusinessConnectivityService.ps1
