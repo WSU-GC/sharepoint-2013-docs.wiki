@@ -148,6 +148,8 @@ This script will set up the state service, the secure store and then the busines
 
 **this script was tested in pieces, not yet as an entire process**
 
+**need to add documentaiton showing how to use sharepoint designer to connect to data and publish**
+
 
 
 
