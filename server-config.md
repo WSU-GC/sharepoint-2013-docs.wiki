@@ -137,9 +137,15 @@ Needed to start state service, start BCS service, start and configure secure sto
 
 **need to add powershell commands for each**
 
+Start the state service
 ```powershell
 New-SPStateServiceApplication -Name "State Service Application 1"
 ```
+or
+```powershell
+New-SPStateServiceDatabase -Name "State Service Database" | New-SPStateServiceApplication -Name "StateServiceApp1" | New-SPStateServiceApplicationProxy -DefaultProxyGroup
+```
+
 
 
 #### References
