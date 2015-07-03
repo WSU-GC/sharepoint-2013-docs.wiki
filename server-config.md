@@ -157,8 +157,9 @@ This script will set up the state service, the secure store and then the busines
     - click the link to '...discover external data sources...'
     - click the 'Add Connection' button and choose the data source type (i.e. SQL Server) and click 'OK'
     - enter the 'server' and 'database name' and the 'Name' (this is how you will identify the data source in sharepoint designer)
-    - choose the 'Connect with Impersonated Windows Identity' option and enter the name of your Secure Store Application ID so you can connect through the Secure Store credential mapping configured earlier. then click 'OK' to connect to your data. now you can browse your data source in the 'Data Source Explorer'
-    -  
+    - choose the 'Connect with Impersonated Windows Identity' option and enter the name of your Secure Store Application ID so you can connect through the Secure Store credential mapping configured earlier. then click 'OK' to connect to your data. 
+  - Now you can browse your data source in the 'Data Source Explorer'
+    - Navigate to a database object that exposes the operation you want to add and right click on it then select the operation you want to add
 
 
 **this script was tested in pieces, not yet as an entire process**
