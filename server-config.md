@@ -143,6 +143,23 @@ Use the [ConfigureBusinessConnectivityService](../blob/master/powershell-scripts
 This script will set up the state service, the secure store and then the business connectivity service.
 
 **note that a target app needs to be manually created within secure store after running this**
+- Navigate to the Secure Store application service
+  - Generate a new key - it will prompt you to set a password
+  - Create a new Target Application
+    - Enter a unique ID and name, add a contact email and choose 'Group' then click 'Next'
+    - Leave the default (Windows User Name and Windows Password) fields and click 'Next'
+    - Add a user to be the admin of the target application
+    - Add the group of users who you are trying to provide access to as members
+  - Now you can use the Secure Store to access the protected resource
+    - In Sharepoint Designer 2013 connect to your site and go to the 'External Content Types' section
+    - Choose the (new) 'External Content Type' button at the top left to start building your content Type
+    - Enter a 'Name' and 'Display Name' this is what your content type will be called in Sharepoint
+    - click the link to '...discover external data sources...'
+    - click the 'Add Connection' button and choose the data source type (i.e. SQL Server) and click 'OK'
+    - enter the 'server' and 'database name' and the 'Name' (this is how you will identify the data source in sharepoint designer)
+    - choose the 'Connect with Impersonated Windows Identity' option and enter the name of your Secure Store Application ID so you can connect through the Secure Store credential mapping configured earlier. then click 'OK' to connect to your data. now you can browse your data source in the 'Data Source Explorer'
+    -  
+
 
 **this script was tested in pieces, not yet as an entire process**
 
