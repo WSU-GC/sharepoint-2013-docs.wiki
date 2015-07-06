@@ -157,9 +157,16 @@ This script will set up the state service, the secure store and then the busines
     - click the link to '...discover external data sources...'
     - click the 'Add Connection' button and choose the data source type (i.e. SQL Server) and click 'OK'
     - enter the 'server' and 'database name' and the 'Name' (this is how you will identify the data source in sharepoint designer)
-    - choose the 'Connect with Impersonated Windows Identity' option and enter the name of your Secure Store Application ID so you can connect through the Secure Store credential mapping configured earlier. then click 'OK' to connect to your data. 
+    - choose the 'Connect with Impersonated Windows Identity' option and enter the name of your Secure Store Application ID so you can connect through the Secure Store credential mapping configured earlier. then click 'OK' to connect to your data.
   - Now you can browse your data source in the 'Data Source Explorer'
     - Navigate to a database object that exposes the operation you want to add and right click on it then select the operation you want to add
+    - The wizard does a pretty good job of walking you through the configuration for each operation
+    - After you have made your modifications you need to click the 'Save' icon at the top left. This will create the actual 'external content type' so that it exists within sharepoint.
+      - you can now right click onthe content type and choose to export BDC model which will be helpful if you want to build the content types in development and then import them into production without needing to go back through all of the config steps for each of the entities and necessary opreations
+      - To import a BDC model into sharepoint you can navigate to Central Admin -> Application Management -> Manage Service Applications -> Business Data Connectivity Service Application (click the name of your specific service app to go to the page where you can manage it) and then choose the 'Import' option at the top left
+    - The 'Create Lists & Form' option in sharepoint designer will generate the necessary forms that map to the operations you have added. you will need to choose a name for a new list if one does not exist. if editing an existing content type the necessary forms are added/updated when running this command
+      - **Note: we need to do more testing with the edit operations and primary keys to make sure that we have a handle on this**
+    - You will also need to navigate to the BCS application and set object and metadata permissions or you will get an access denied error when viewing your external content type through SharePoint.
 
 
 **this script was tested in pieces, not yet as an entire process**
