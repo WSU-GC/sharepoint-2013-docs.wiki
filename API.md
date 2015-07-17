@@ -290,7 +290,8 @@ Content-Type: application/Json
 
 Body:
 {
-    "ViewFields": ["Title", "ID", "Description", "Status", "PercentComplete", "Checkmark", "TaskOutcome", "AssignedTo"]
+    "ViewFields": ["Title", "ID", "Description", "Status", "PercentComplete", "Checkmark", "TaskOutcome", "AssignedTo"],
+    "NotStatus": "Completed"
 }
 ```
 
@@ -306,5 +307,8 @@ Content-Type: application/Json
 Body:
 {
     "ViewFields": ["Title", "ID", "Description", "Status", "PercentComplete", "Checkmark", "TaskOutcome", "AssignedTo"]
+    "Query": "<View><Query><Where><And><Contains><FieldRef Name='RelatedItems'/><Value Type='Text'>LISTGUID</Value></Contains><And><Contains><FieldRef Name='RelatedItems'/><Value Type='Text'>ITEMID</Value></Contains><Eq><FieldRef Name='Status'/><Value Type='Text'>STATUS</Value></Eq></And></And></Where><OrderBy><FieldRef Name='Modified' Ascending='FALSE'/></OrderBy></Query></View>"
 }
 ```
+
+Notice the above call goes directly to the Workflow Task list and searches the RelatedItems of all task for the correct listId and itemId.
