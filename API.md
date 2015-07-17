@@ -10,7 +10,6 @@ Json object all POST methods accept. Not all fields are used by all POST methods
 - `PersonMap`|Dictionary\<string, object\>: Define fields that are users as those need to be inserted by doing a user lookup first. Keys should be the field that will contain the user entry and the value is the user's NID. Do not include these fields in the UpdateMap. Used in Create and Update POST methods.
 - `Editor`|string: Set the ListItem's `Editor` field to a specific user (impersonation in conversation). Value should be a NID.
 
-
  ### SPApiResponse
 
  Json response object for all api calls. Not all fields are populated in each call.
@@ -20,4 +19,36 @@ Json object all POST methods accept. Not all fields are used by all POST methods
  - `ItemTitle`|string: Currently only used by workflow api.
  - `ItemId`|int: Currently only used in workflow api.
  - `ListFields`|List\<Dictionary\<string, string\>\>: The possible fields and their internal names for a particular list.
- - `ListItems`|List\<Dictionary\<string, object\>\>: The ListItems that match the Caml `Query` provided by the `PostSPCamlQuery` object in the `POST` call. Will contain the fields specified by `ViewFields` in `PostSPCamlQuery`.
+ - `ListItems`|List\<Dictionary\<string, object\>\>: The ListItems that match the Caml `Query` provided by the `PostSPCamlQuery` object in the POST call. Will contain the fields specified by `ViewFields` in `PostSPCamlQuery`.
+
+### Global URL parameters
+
+All controller actions accept an optional `contextUrl` url parameter that will change the site collection in which the action will run.
+
+**Example** `/api/lists/?contextUrl=https://sharepointdev.gc.wsu.edu` will retrieve all lists for the root site collection. The default site collection is /sites/globalcampus
+
+### GET `/api/lists`
+
+#### Route parameters
+
+**None**
+
+#### PostSPCamlQuery parameters
+
+**None**
+
+#### SPApiResponse fields
+
+- `ListItems`: Includes and Id and Title field.
+
+### GET `/api/lists/fields/:listId`
+
+#### Route parameters
+
+- `listId`[Guid|string]: Can be either a list id (Guid) or title.
+
+#### PostSPCamlQuery
+
+**None**
+
+#### SPApiResponse fields
