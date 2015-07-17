@@ -202,7 +202,7 @@ Body:
 #### Route parameters
 
 - `listId`[Guid|string]: Can be either a list id (Guid) or title.
-- `itemId`|string
+- `itemId`|int
 
 #### PostSPCamlQuery
 
@@ -244,7 +244,7 @@ Body:
 #### Route parameters
 
 - `listId`|Guid: In most places this can be either a Guid or string but workflows must load by list ID.
-- `itemId`|string
+- `itemId`|int
 
 #### PostSPCamlQuery
 
@@ -253,3 +253,58 @@ Body:
 #### Response
 
 Returns a custom object. Run in rest client to see an example response.
+
+## POST `/api/task/get/:listId/:itemId`
+
+Method will return all tasks associated to list item `itemId` that belongs to the list `listId` from the Workflow Tasks list. Will return the tasks based on modified date in desc order.
+
+#### Route parameters
+
+- `listId`|Guid: Must be Guid of the list.
+- `itemId`|int
+
+#### URL parameters
+
+- `taskListTitle`|string: This is an optional paremeter to specify which list to use to look up the associated tasks. By default this is Workflow Tasks
+
+#### PostSPCamlQuery
+
+- `ViewFields`
+- `Status`
+- `NotStatus`
+
+**Note** Will only accept either `Status` or `NotStatus`. Method will only honor the `Status` filter if bother parameters are provided.
+
+#### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`
+
+#### Example
+
+```
+POST /api/task/get/f451700f-b362-41c8-98cc-e6e9bd24dd95/86
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+    "ViewFields": ["Title", "ID", "Description", "Status", "PercentComplete", "Checkmark", "TaskOutcome", "AssignedTo"]
+}
+```
+
+The above example will return all associated tasks that are not complete so including tasks that are not started, in progress and suspended. As opposed to passing in the filter Status: "Not Started" which would have only returned not started tasks.
+
+**Note** This is the same as calling `/api/lists/getbytitle/:listId` with the following data
+
+```
+POST /api/lists/getbytitle/Workflow Tasks
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+    "ViewFields": ["Title", "ID", "Description", "Status", "PercentComplete", "Checkmark", "TaskOutcome", "AssignedTo"]
+}
+```
