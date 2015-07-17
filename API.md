@@ -52,3 +52,51 @@ All controller actions accept an optional `contextUrl` url parameter that will c
 **None**
 
 #### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`
+
+### GET `/api/lists/getbytitle/:listId`
+
+#### Route parameters
+
+- `listId`[Guid|string]: Can be either a list id (Guid) or title.
+
+#### PostSPCamlQuery
+
+- `Query`
+- `ViewFields`
+
+#### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`
+
+#### Example
+
+```
+POST /api/lists/getbytitle/Exam Verification
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+  "ViewFields": ["ID", "Title", "course_id"],
+
+}
+```
+
+### POST `/api/listitem/get/:listId/:itemId`
+
+#### Route parameters
+
+- `listId`[Guid|string]
+- `itemId`|int
+
+#### PostSPCamlQuery parameters
+
+- `ViewFields`
+
+#### SPApiResponse fields
