@@ -27,7 +27,7 @@ All controller actions accept an optional `contextUrl` url parameter that will c
 
 **Example** `/api/lists/?contextUrl=https://sharepointdev.gc.wsu.edu` will retrieve all lists for the root site collection. The default site collection is /sites/globalcampus
 
-### GET `/api/lists`
+## GET `/api/lists`
 
 #### Route parameters
 
@@ -41,7 +41,7 @@ All controller actions accept an optional `contextUrl` url parameter that will c
 
 - `ListItems`: Includes and Id and Title field.
 
-### GET `/api/lists/fields/:listId`
+## GET `/api/lists/fields/:listId`
 
 #### Route parameters
 
@@ -57,7 +57,7 @@ All controller actions accept an optional `contextUrl` url parameter that will c
 - `ListTitle`
 - `ListItems`
 
-### GET `/api/lists/getbytitle/:listId`
+## GET `/api/lists/getbytitle/:listId`
 
 #### Route parameters
 
@@ -84,11 +84,20 @@ Content-Type: application/Json
 Body:
 {
   "ViewFields": ["ID", "Title", "course_id"],
-
+  "Query": "<View>
+              <Query>
+                <Where>
+                  <Eq>
+                    <FieldRef Name='course_id'/>
+                    <Value Type='Text'>2011_spr_pul_F-A_101_merge</Value>
+                  </Eq>
+                </Where>
+              </Query>
+            </View>"
 }
 ```
 
-### POST `/api/listitem/get/:listId/:itemId`
+## POST `/api/listitem/get/:listId/:itemId`
 
 #### Route parameters
 
