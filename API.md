@@ -1,4 +1,4 @@
-### PostSPCamlQuery
+## PostSPCamlQuery
 
 Json object all POST methods accept. Not all fields are used by all POST methods.
 
@@ -10,7 +10,7 @@ Json object all POST methods accept. Not all fields are used by all POST methods
 - `PersonMap`|Dictionary\<string, object\>: Define fields that are users as those need to be inserted by doing a user lookup first. Keys should be the field that will contain the user entry and the value is the user's NID. Do not include these fields in the UpdateMap. Used in Create and Update POST methods.
 - `Editor`|string: Set the ListItem's `Editor` field to a specific user (impersonation in conversation). Value should be a NID.
 
- ### SPApiResponse
+ ## SPApiResponse
 
  Json response object for all api calls. Not all fields are populated in each call.
 
@@ -21,7 +21,7 @@ Json object all POST methods accept. Not all fields are used by all POST methods
  - `ListFields`|List\<Dictionary\<string, string\>\>: The possible fields and their internal names for a particular list.
  - `ListItems`|List\<Dictionary\<string, object\>\>: The ListItems that match the Caml `Query` provided by the `PostSPCamlQuery` object in the POST call. Will contain the fields specified by `ViewFields` in `PostSPCamlQuery`.
 
-### Global URL parameters
+## Global URL parameters
 
 All controller actions accept an optional `contextUrl` url parameter that will change the site collection in which the action will run.
 
