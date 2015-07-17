@@ -29,15 +29,15 @@ All controller actions accept an optional `contextUrl` url parameter that will c
 
 ## GET `/api/lists`
 
-##### Route parameters
+#### Route parameters
 
 **None**
 
-##### PostSPCamlQuery parameters
+#### PostSPCamlQuery parameters
 
 **None**
 
-##### SPApiResponse fields
+#### SPApiResponse fields
 
 - `ListItems`: Includes and Id and Title field.
 
@@ -84,16 +84,7 @@ Content-Type: application/Json
 Body:
 {
   "ViewFields": ["ID", "Title", "course_id"],
-  "Query": "<View>
-              <Query>
-                <Where>
-                  <Eq>
-                    <FieldRef Name='course_id'/>
-                    <Value Type='Text'>2011_spr_pul_F-A_101_merge</Value>
-                  </Eq>
-                </Where>
-              </Query>
-            </View>"
+  "Query": "<View><Query><Where><Eq><FieldRef Name='course_id'/><Value Type='Text'>2011_spr_pul_F-A_101_merge</Value></Eq></Where></Query></View>"
 }
 ```
 
