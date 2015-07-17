@@ -57,7 +57,9 @@ All controller actions accept an optional `contextUrl` url parameter that will c
 - `ListTitle`
 - `ListItems`
 
-## GET `/api/lists/getbytitle/:listId`
+## POST `/api/lists/getbytitle/:listId`
+
+Same as `/api/listitem/getall/:listId`
 
 #### Route parameters
 
@@ -92,11 +94,146 @@ Body:
 
 #### Route parameters
 
-- `listId`[Guid|string]
+- `listId`[Guid|string]: Can be either a list id (Guid) or title.
 - `itemId`|int
 
-#### PostSPCamlQuery parameters
+#### PostSPCamlQuery
 
 - `ViewFields`
 
 #### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`: Returns a list with a single item.
+
+#### Example
+
+```
+POST /api/listitem/get/Exam Verification/84
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+  "ViewFields": ["ID", "Title", "course_id"]
+}
+```
+
+## POST `/api/listitem/search/:listId`
+
+Much like `/api/listem/get/:listId/:itemId` except this accepts a query to find a single item instead of an `itemId`. Still returns a list with a single entry even if the passed in query returns multiple results (returns first result).
+
+#### Route parameters
+
+- `listId`[Guid|string]: Can be either a list id (Guid) or title.
+- `itemId`|int
+
+#### PostSPCamlQuery
+
+- `Query`
+- `ViewFields`
+
+#### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`: Returns a list with a single item.
+
+#### Example
+
+```
+POST /api/listitem/get/Exam Verification
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+  "ViewFields": ["ID", "Title", "course_id"]
+}
+
+// Still returns one item even if Query is not provided.
+```
+
+## POST `/api/listitem/create/:listId`
+
+#### Route parameters
+
+- `listId`[Guid|string]: Can be either a list id (Guid) or title.
+
+#### PostSPCamlQuery
+
+- `ViewFields`
+- `UpdateMap`
+- `PersonMap`
+- `Editor`
+
+#### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`
+
+#### Example
+
+```
+POST /api/listitem/create/Task Assignment
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+  "ViewFields": ["ID", "Title", "course_id", "user", "Role"],
+  "UpdateMap": {
+    "Title": "Not Kyle",
+    "course_id": "2011_spr_pul_F-A_101_merge",
+    "course_space_ID": -1,
+    "Role": "Something"
+  },
+  "PersonMap": {
+    "user": "nid"
+  }
+}
+```
+
+**Note:** in the above example the course_id is a BCS field so you must set the corresponding ID field to -1.
+
+## POST `/api/listitem/create/:listId/:itemId`
+
+#### Route parameters
+
+- `listId`[Guid|string]: Can be either a list id (Guid) or title.
+- `itemId`|string
+
+#### PostSPCamlQuery
+
+- `ViewFields`
+- `UpdateMap`
+- `PersonMap`
+- `Editor`
+
+#### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`
+
+#### Example
+
+```
+POST /api/listitem/update/Exam Verification/86
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+  "ViewFields": ["ID", "Title", "course_id"],
+  "UpdateMap": {
+    "Title": "Not Kyle",
+    "conversation": "I'm Ron Burgandy?"
+  },
+  "Editor": "NID"
+}
+```
+
+**Note:** Setting the Editor field above will impersonate that user for adding to the conversation.
