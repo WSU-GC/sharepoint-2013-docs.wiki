@@ -198,7 +198,7 @@ Body:
 
 **Note:** in the above example the course_id is a BCS field so you must set the corresponding ID field to -1.
 
-## POST `/api/listitem/create/:listId/:itemId`
+## POST `/api/listitem/update/:listId/:itemId`
 
 #### Route parameters
 
