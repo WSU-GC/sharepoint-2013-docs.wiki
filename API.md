@@ -9,6 +9,8 @@ Json object all POST methods accept. Not all fields are used by all POST methods
 - `PersonMap`|Dictionary\<string, object\>: Define fields that are users as those need to be inserted by doing a user lookup first. Keys should be the field that will contain the user entry and the value is the user's NID. Do not include these fields in the UpdateMap. Used in Create and Update POST methods.
 - `Editor`|string: Set the ListItem's `Editor` field to a specific user (impersonation in conversation). Value should be a NID.
 
+**Note** The ViewFields cannot be empty. All Post methods require returning at least one field. If you dont need any return data still specify at least one field, ex: ID, to be returned in the ViewFields property.
+
 ## SPApiResponse
 
  Json response object for all api calls. Not all fields are populated in each call.
@@ -353,9 +355,56 @@ Body:
         "Status": "Completed",
         "PercentComplete": 1,
         "Checkmark": 1,
+        "TaskOutcome": "Send to Designer",
         "ExamSpecialistTaskOutcome": "Send to Designer",
         "Add_x0020_To_x0020_Conversation": "Adding to the conversation"
     },
     "Editor": "NID"
 }
 ```
+
+## POST `/api/task/advance/:itemId/:outcome`
+
+A wrapper to the method above, `/api/task/update/:itemId` that will advance the task.
+
+#### Route parameters
+
+- `itemId`|int: This is the itemId of the task from the Workflow Task list. Not the Id of the associated list item from one of the verification lists.
+- `outcome`|string: the desired outcome of the task. Example: Send to Designer
+
+#### URL parameters
+
+- `taskListTitle`|string: This is an optional paremeter to specify which list to use to look up the associated tasks. By default this is Workflow Tasks
+
+#### PostSPCamlQuery
+
+- `ViewFields`
+- `UpdateMap`
+- `Editor`
+
+#### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`
+
+#### Example
+
+Commenting on a task as a specific user (editor) and advancing the task.
+
+```
+POST /api/task/advance/186/Send to Designer
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+    "ViewFields": ["Title", "ID", "Body", "Status", "PercentComplete", "Checkmark", "TaskOutcome", "AssignedTo", "Add_x0020_To_x0020_Conversation"],
+    "UpdateMap": {
+        "Add_x0020_To_x0020_Conversation": "Adding to the conversation"
+    },
+    "Editor": "NID"
+}
+```
+
+Notice we did not have to specify the percent complete, status, task outcomes or checkmark fields. These updates are handled for us in this method.
