@@ -237,3 +237,20 @@ Body:
 ```
 
 **Note:** Setting the Editor field above will impersonate that user for adding to the conversation.
+
+## GET `/api/workflow/getbylistid/:listId/:itemId`
+
+**Note**: This method returns an anonymous object instead of an instance of SPApiResponse.
+
+#### Route parameters
+
+- `listId`|Guid: In most places this can be either a Guid or string but workflows must load by list ID.
+- `itemId`|string
+
+#### PostSPCamlQuery
+
+**None**
+
+#### Response
+
+Returns a custom object. Run in rest client to see an example response.
