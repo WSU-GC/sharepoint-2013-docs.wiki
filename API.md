@@ -312,3 +312,50 @@ Body:
 ```
 
 Notice the above call goes directly to the Workflow Task list and searches the RelatedItems of all task for the correct listId and itemId.
+
+## POST `/api/task/update/:itemId/`
+
+Alias to `/api/listitem/update/:listId/:itemId` except you dont need to pass in the listId as this method will work with Workflow Tasks by default. Instead, if you need to overwrite the Task List name then use the `taskListTitle` url parameter.
+
+#### Route parameters
+
+- `itemId`|int: This is the itemId of the task from the Workflow Task list. Not the Id of the associated list item from one of the verification lists.
+
+#### URL parameters
+
+- `taskListTitle`|string: This is an optional paremeter to specify which list to use to look up the associated tasks. By default this is Workflow Tasks
+
+#### PostSPCamlQuery
+
+- `ViewFields`
+- `UpdateMap`
+- `Editor`
+
+#### SPApiResponse fields
+
+- `ListId`
+- `ListTitle`
+- `ListItems`
+
+#### Example
+
+Commenting on a task as a specific user (editor) and advancing the task.
+
+```
+POST /api/task/update/186
+HEADERS:
+Content-Type: application/Json
+
+Body:
+{
+    "ViewFields": ["Title", "ID", "Body", "Status", "PercentComplete", "Checkmark", "TaskOutcome", "AssignedTo", "Add_x0020_To_x0020_Conversation"],
+    "UpdateMap": {
+        "Status": "Completed",
+        "PercentComplete": 1,
+        "Checkmark": 1,
+        "ExamSpecialistTaskOutcome": "Send to Designer",
+        "Add_x0020_To_x0020_Conversation": "Adding to the conversation"
+    },
+    "Editor": "NID"
+}
+```
