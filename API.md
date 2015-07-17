@@ -29,15 +29,15 @@ All controller actions accept an optional `contextUrl` url parameter that will c
 
 ## GET `/api/lists`
 
-#### Route parameters
+##### Route parameters
 
 **None**
 
-#### PostSPCamlQuery parameters
+##### PostSPCamlQuery parameters
 
 **None**
 
-#### SPApiResponse fields
+##### SPApiResponse fields
 
 - `ListItems`: Includes and Id and Title field.
 
